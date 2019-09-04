@@ -1,4 +1,4 @@
-# Javascript ES6
+# node.js
 ### 참고사항
 - 이 노트는 나의 편의에 맞게 필요 부분만 적은 것이므로 자세한 내용보다는 핵심 위주임
 - Opentutorials의 생활코딩(egoing님)의 무료강좌 `WEB2 - Node.js`를 보고 필기한 내용임
@@ -63,6 +63,8 @@ console.log('C');
 
 // 출력결과 : A C B
 ```
+비동기 방식을 잘 활용하는 게 node.js에서는 맞다고 본다.  
+
 ## 값으로서의 함수
 함수도 값이라고 볼 수 있다. 아래 예시를 보자. 이 둘은 완전히 똑같다.
 
@@ -75,7 +77,7 @@ a();
 ```
 
 ```js
-var a = function () { // 익명함수!
+const a = function () { // 익명함수!
 console.log('A');
 }
 
