@@ -57,7 +57,7 @@ console.log('C');
 // readFile
 console.log('A');
 fs.readFile('syntax/sample.txt', 'utf8', (err, result) => {
-console.log(result);
+  console.log(result);
 });
 console.log('C');
 
@@ -70,7 +70,7 @@ console.log('C');
 
 ```js
 function a() {
-console.log('A');
+  console.log('A');
 }
 
 a();
@@ -78,7 +78,7 @@ a();
 
 ```js
 const a = function () { // 익명함수!
-console.log('A');
+  console.log('A');
 }
 
 a();
