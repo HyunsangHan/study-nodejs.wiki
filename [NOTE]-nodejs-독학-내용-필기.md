@@ -95,3 +95,40 @@ PM2를 설치하면, 서버를 껐다 킬 필요 없이 알아서 켜주는 편�
 - 모니터링 `pm2 monit`
 - 실행 리스트 보기 `pm2 list`
 - 에러 등 로그 남기도록 하기 `pm2 log`  
+
+## 기본적인 응답
+```js
+response.writeHead(200); // HTTP 200 OK
+response.end("success"); // success라는 글자를 화면에 그림
+```
+
+## POST로 받은 data를 console로 출력하기
+```js
+let body = ''; // data를 담을 body
+request.on('data', data => { //post로 받은 데이터는 request 안에 있을 것임. data를 받을 떄 이 콜백함수를 실행하겠다는 뜻 
+  body = body + data; // data를 받는대로 body에 누적함
+});
+request.on('end', () => { // data전송이 끝나면 이 콜백함수를 실행하겠다는 뜻
+  const post = qs.parse(body); // 받아둔 body를 parse해서 post라는 값에 넣음
+  const title = post.title; // parse해온 값 중 title
+  const description = post.description // parse해온 값 중 description
+  console.log(title + " " + description)
+});
+```
+
+## POST로 받은 data를 파일에 작성하기
+참고로, 위 코드와 이어진다. `console.log(title + " " + description)`대신 들어간다고 보면 된다.
+```js
+fs.writeFile(`data/${title}`, description, 'utf8', (err) => { // 차례대로 -> 저장경로/파일명, 저장내용, ..., ...
+  response.writeHead(200);
+  response.end("success");
+});
+```
+
+## Redirect
+위와 같이 POST로 데이터를 성공적으로 전송했다고 끝난 게 아니다.  
+제출을 하고나면 해당 url에 남아있게 된다.(마치 GET방식으로 접근한냥)  
+따라서 유의미한 화면으로 Redirect해주는 것이 필요하다. 아래와 같이.
+```js
+response.writeHead(302, {Location: `/?id=${title}`}); // 302는 리다이렉트하겠다는 뜻. /?id=${title}로.
+```
