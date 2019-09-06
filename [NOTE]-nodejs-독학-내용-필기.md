@@ -89,5 +89,9 @@ a();
 ## PM2
 PM2를 설치하면, 서버를 껐다 킬 필요 없이 알아서 켜주는 편리한 기능을 제공해줌.  
 - 설치 `npm install pm2 -g`  
-- 실행 `pm2 start main.js`  
+- 실행 `pm2 start 파일명`
+- 즉각반영되도록 실행 `pm2 start 파일명 --watch`
+- 정지 `pm2 stop 파일명`
+- 모니터링 `pm2 monit`
+- 실행 리스트 보기 `pm2 list`
 - 에러 등 로그 남기도록 하기 `pm2 log`  
